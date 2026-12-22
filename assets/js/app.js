@@ -1,22 +1,7 @@
-import Alpine from "alpinejs";
-import persist from "@alpinejs/persist";
-
-import { whenPath } from "./helpers";
 import { toggleNavigation } from "./toggle-navigation";
-import { blogPageInitData } from "./blog-page";
+import { skipToContent } from "./skip-to-content";
+import { blogPageInit } from "./blog-page";
 import { makeScrollToTopButton } from "./scroll-to-top-button";
-
-/**
- * Load functions that Alpine will need to call.
- */
-window.blogPageInitData = blogPageInitData;
-
-/**
- * Bootstrap Alpine.
- */
-window.Alpine = Alpine;
-Alpine.plugin(persist);
-Alpine.start();
 
 /**
  * Site-wide JS.
@@ -24,9 +9,20 @@ Alpine.start();
 document.addEventListener("DOMContentLoaded", toggleNavigation);
 
 /**
+ * Skip-to-content link (header is on every page).
+ */
+document.addEventListener("DOMContentLoaded", skipToContent);
+
+/**
  * Blog page.
  */
-document.addEventListener(
-  "DOMContentLoaded",
-  whenPath("/blog/", makeScrollToTopButton)
-);
+if (window.location.pathname === "/blog/") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    whenPath("/blog/", blogPageInit)
+  );
+  document.addEventListener(
+    "DOMContentLoaded",
+    whenPath("/blog/", makeScrollToTopButton)
+  );
+}

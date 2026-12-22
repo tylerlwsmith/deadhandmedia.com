@@ -2,28 +2,7 @@
 <header
   class="header{{ cond (ne $headerVariation nil) (print " " $headerVariation) "" }}"
 >
-  <a
-    href="#main"
-    id="skip-to-content"
-    x-data="{
-      hasMainElement: true,
-      getMainElement() {
-        return document.getElementById('main');
-      },
-      skipToContent(event) {
-        event.preventDefault();
-
-        const main = this.getMainElement();
-        main.tabIndex = -1;
-        main.focus();
-      },
-      init() {
-        $nextTick(() => this.hasMainElement = !!this.getMainElement());
-      }
-    }"
-    x-bind:class="hasMainElement ? '' : 'hidden'"
-    x-on:click="skipToContent"
-  >
+  <a href="#main" id="skip-to-content">
     Skip to Content
   </a>
 
