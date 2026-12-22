@@ -17,18 +17,7 @@
   {{- end -}}
 
 
-  <div
-    class="page-blog-list container"
-    x-data="blogPageInitData()"
-    x-effect="sortTags(sortTagsBy)"
-    {{/* Restore back/forward cache.
-
-      https://web.dev/bfcache/
-      https://github.com/alpinejs/alpine/discussions/2505
-    */}}
-    x-on:pageshow.window="hydrateStateFromDOM"
-    x-init="hydrateStateFromDOM"
-  >
+  <div class="page-blog-list container">
     {{- partial "blog-filter-sidebar.html" . -}}
 
 
@@ -44,33 +33,13 @@
       </article>
 
       <div>
-        <button
-          class="blog-filter__mobile-toggle"
-          aria-expanded="false"
-          x-bind:aria-expanded="sidebarIsOpen"
-          x-on:click="() => setTimeout(() => toggleSidebar(), 0)"
-        >
+        <button class="blog-filter__mobile-toggle" aria-expanded="false">
           Show filters
         </button>
       </div>
 
-      <div
-        class="active-filter__container"
-        x-bind:class="activeFilterContainerSticky ? 'active-filter__container--stuck' : ''"
-      >
-        <template x-if="activeFilters.length > 0">
-          <div class="active-filter__list">
-            <span class="active-filter__label">Active Filters:</span>
-            <template x-for="activeFilter in activeFilters">
-              <button
-                class="active-filter"
-                data="{activeFilter: activeFilter}"
-                x-text="`&times; ${activeFilter}`"
-                x-on:click="activeFilters = activeFilters.filter(filter => filter !== activeFilter)"
-              ></button>
-            </template>
-          </div>
-        </template>
+      <div class="active-filter__container">
+        <div class="active-filter__list"></div>
       </div>
 
       {{- $yearIndex := "" -}}
@@ -79,11 +48,7 @@
         {{- if ne $yearIndex $postYear -}}
           {{- $yearIndex = $postYear -}}
           {{- $yearId := printf "%s-posts" $yearIndex -}}
-          <h2
-            id="{{ $yearId }}"
-            class="page-blog-list__year-heading"
-            x-show="activeFilters.length === 0"
-          >
+          <h2 id="{{ $yearId }}" class="page-blog-list__year-heading">
             <span class="page-blog-list__year-heading-inner">
               <span class="page-blog-list__year">{{ $yearIndex }}</span>
               <span class="page-blog-list__year-count">
@@ -97,20 +62,12 @@
             </a>
           </h2>
         {{- end -}}
-        <article
-          x-data="{tagList: {{ jsonify .tag_list }}}"
-          class="blog-preview"
-          x-show="postIsVisible"
-        >
+        <article class="blog-preview" data-tags="{{ jsonify .tag_list }}">
           <h3 class="blog-preview__title">
             <a href="{{ .url }}" class="blog-preview__link">{{ .title }}</a>
           </h3>
 
-          <ul
-            class="blog-preview__tag-list"
-            x-cloak
-            x-show="activeFilters.length > 0"
-          >
+          <ul class="blog-preview__tag-list">
             {{- range .tag_list -}}
               <li class="blog-preview__tag">#{{ . }}</li>
             {{- end -}}
@@ -123,11 +80,7 @@
             >
               {{ time.Format "Jan 2, 2006" .published_at }}
             </time>
-            <dl
-              class="blog-preview__meta-list"
-              x-cloak
-              x-show="activeFilters.length > 0"
-            >
+            <dl class="blog-preview__meta-list">
               {{- if .public_reactions_count -}}
                 <div class="blog-preview__meta-list-item">
                   <dt class="blog-preview__meta-term">reactions</dt>
