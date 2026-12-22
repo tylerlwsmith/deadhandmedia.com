@@ -1,4 +1,3 @@
-import { whenPath } from "./helpers";
 import { toggleNavigation } from "./toggle-navigation";
 import { skipToContent } from "./skip-to-content";
 import { blogPageInit } from "./blog-page";
@@ -17,11 +16,13 @@ document.addEventListener("DOMContentLoaded", skipToContent);
 /**
  * Blog page.
  */
-document.addEventListener(
-  "DOMContentLoaded",
-  whenPath("/blog/", blogPageInit)
-);
-document.addEventListener(
-  "DOMContentLoaded",
-  whenPath("/blog/", makeScrollToTopButton)
-);
+if (window.location.pathname === "/blog/") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    whenPath("/blog/", blogPageInit)
+  );
+  document.addEventListener(
+    "DOMContentLoaded",
+    whenPath("/blog/", makeScrollToTopButton)
+  );
+}
